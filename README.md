@@ -1,4 +1,4 @@
-# Zifra 42 — публичный контракт API
+# Zifra 42 - публичный контракт API
 
 Документация для клиентов Zifra 42: нативного Android-приложения и будущих
 интеграций. Публичный репозиторий содержит только контракт; реализация,
@@ -11,14 +11,14 @@
 
 ## Файлы
 
-- [`openapi.yaml`](openapi.yaml) — машиночитаемый контракт реализованных
+- [`openapi.yaml`](openapi.yaml) - машиночитаемый контракт реализованных
   публичных endpoints.
-- [`docs/APP_AUTH_DRAFT.md`](docs/APP_AUTH_DRAFT.md) — выбранный дизайн входа
-  для Android: официальный Telegram Login SDK, проверка ID token на сервере;
-  ЭИОС — только источник данных, не логин (ещё не реализовано).
-- [`docs/CLIENT_RULES.md`](docs/CLIENT_RULES.md) — правила безопасной
+- [`docs/APP_AUTH_DRAFT.md`](docs/APP_AUTH_DRAFT.md) - гибридный дизайн входа
+  Android: Telegram Login SDK и вход по ЭИОС, несколько Telegram на один
+  учебный профиль (еще не реализовано).
+- [`docs/CLIENT_RULES.md`](docs/CLIENT_RULES.md) - правила безопасной
   реализации клиента.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — как менять контракт.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) - как менять контракт.
 
 ## Быстрая проверка
 
@@ -38,4 +38,5 @@ curl.exe -sS https://zifra42.dpdns.org/api/health
 серверных секретов. Не добавляйте сюда примеры реальных `initData`, заголовков
 авторизации или экспорты базы.
 
-Лицензия текстовых материалов пока не выбрана владельцем.
+Тексты и OpenAPI-схема распространяются под **GPL-3.0-only**. Полный текст:
+[LICENSE](LICENSE).

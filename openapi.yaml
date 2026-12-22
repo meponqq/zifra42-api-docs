@@ -4,7 +4,8 @@ info:
   version: 0.1.0
   summary: Публичный контракт Zifra 42 для нативных клиентов.
   license:
-    name: Лицензия не выбрана
+    name: GNU General Public License v3.0 only
+    identifier: GPL-3.0-only
   description: |
     В этом документе описаны только реально опубликованные публичные
     endpoints. Черновик отдельной авторизации Android находится в
