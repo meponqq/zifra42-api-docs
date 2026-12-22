@@ -13,8 +13,9 @@
 
 - [`openapi.yaml`](openapi.yaml) — машиночитаемый контракт реализованных
   публичных endpoints.
-- [`docs/APP_AUTH_DRAFT.md`](docs/APP_AUTH_DRAFT.md) — предложение по
-  отдельному входу для Android (ещё не реализовано и требует согласования).
+- [`docs/APP_AUTH_DRAFT.md`](docs/APP_AUTH_DRAFT.md) — выбранный дизайн входа
+  для Android: официальный Telegram Login SDK, проверка ID token на сервере;
+  ЭИОС — только источник данных, не логин (ещё не реализовано).
 - [`docs/CLIENT_RULES.md`](docs/CLIENT_RULES.md) — правила безопасной
   реализации клиента.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — как менять контракт.
@@ -38,4 +39,3 @@ curl.exe -sS https://zifra42.dpdns.org/api/health
 авторизации или экспорты базы.
 
 Лицензия текстовых материалов пока не выбрана владельцем.
-
