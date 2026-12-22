@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: Zifra 42 Public API
+  version: 0.1.0
+  summary: Публичный контракт Zifra 42 для нативных клиентов.
+  license:
+    name: Лицензия не выбрана
+  description: |
+    В этом документе описаны только реально опубликованные публичные
+    endpoints. Черновик отдельной авторизации Android находится в
+    docs/APP_AUTH_DRAFT.md и не включён в спецификацию до реализации.
+servers:
+  - url: https://zifra42.dpdns.org
+    description: Production
+tags:
+  - name: system
+    description: Публичное состояние сервиса
+paths:
+  /api/health:
+    get:
+      tags: [system]
+      operationId: getHealth
+      summary: Проверка доступности backend
+      security: []
+      description: |
+        Не требует авторизации. Возвращает только версию engine и время
+        сервера; не содержит пользовательских данных.
+      responses:
+        "200":
+          description: Сервис доступен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "4XX":
+          description: Ошибка запроса или ограничение частоты
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status, engine, time]
+      properties:
+        status:
+          type: string
+          const: ok
+        engine:
+          type: string
+          examples: [rust_axum_v1]
+        time:
+          type: string
+          description: ISO-8601 время сервера
+          examples: ["2026-12-23T06:22:37+07:00"]
+    ErrorResponse:
+      type: object
+      additionalProperties: true
+      required: [status]
+      properties:
+        status:
+          type: string
+          examples: [error]
+        message:
+          type: string
