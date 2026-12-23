@@ -30,8 +30,8 @@
 |---|---|---|
 | Система | `GET /api/health`, `GET /.well-known/assetlinks.json` | Публично |
 | Аутентификация | `POST /api/app-auth/telegram/exchange`, `POST /api/app-auth/eios/login`, `POST /api/app-auth/refresh`, `POST /api/app-auth/revoke` | Exchange / Login / Refresh; Revoke по JWT |
-| Расписание | `GET /api/groups`, `GET /api/schedule`, `GET /api/week`, `GET /api/bells`, `GET /api/digest/summary` | `X-Session-Token` + проверка своей группы |
-| Уведомления | `GET /api/app-push/pending`, `POST /api/app-push/preferences`, `POST /api/app-push/test` | `X-Session-Token` + per-user rate limit |
+| Расписание и задания | `GET /api/groups`, `GET /api/schedule`, `GET /api/week`, `GET /api/week.ics`, `GET /api/bells`, `GET /api/digest/summary`, `POST /api/eios/upload` | `X-Session-Token` или `Authorization: Bearer` |
+| Уведомления | `GET /api/app-push/stream`, `GET /api/app-push/pending`, `POST /api/app-push/preferences`, `POST /api/app-push/test`, `POST/DELETE /api/app-push/fcm-token` | `X-Session-Token` / `Bearer` + per-user rate limit |
 
 Полное машиночитаемое описание: [`openapi.yaml`](openapi.yaml).
 
